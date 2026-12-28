@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samrt parking allotment</title>
+</head>
+<body>
+    vehicle number:<input id="vehicle"><br><br>
+    <select id="type">
+        <option value="">Select type</option>
+        <option>Car</option>
+        <option>bike</option>
+        <option>bus</option>
+    </select><br><br>
+
+    parking slot:<input id="slot"><br><br>
+
+     <button onclick="allocate()">Allote slot</button>
+
+     <h2 id="result"></h2>
+     <script>
+        function allocate(){
+        var v = document.getElementById("vehicle").value;
+        var t = document.getElementById("type").value;
+        var s = document.getElementById("slot").value;
+
+        if(v == "" || t == "" || s == ""){
+            document.getElementById("result").innerHTML="please enter details!<br>";
+        }
+        else{
+            document.getElementById("result").innerHTML="Parking slot allocate successfully!<br>" +
+            "vehicle number:" + v + "<br>" + 
+            "vehicle type: " + t + "<br>" +
+            "parking slot: " + s;
+        }
+    }
+     </script>
+</body>
+</html>
